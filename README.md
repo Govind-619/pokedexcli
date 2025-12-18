@@ -1,4 +1,4 @@
-**Pokedex CLI**
+# **Pokedex CLI**
 
 A small, interactive command-line Pokedex written in Go. Use the Pokedex CLI to
 explore locations from the PokeAPI, attempt to catch Pokémon, and persist your
@@ -6,13 +6,13 @@ caught Pokémon locally in `pokedex.json`.
 
 **Repository**: [pokedexcli](README.md)
 
-**Quick summary**
+## **Quick summary**
 - Interactive REPL-style CLI
 - Uses the public PokeAPI to fetch locations, encounters, and Pokémon details
 - In-memory caching of API responses to reduce network requests
 - Local persistence of caught Pokémon in `pokedex.json`
 
-**Requirements**
+## **Requirements**
 - Go toolchain: `go 1.25.1` (see `go.mod`)
 
 Getting started

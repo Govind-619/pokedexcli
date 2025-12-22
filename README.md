@@ -1,101 +1,163 @@
-# **Pokedex CLI**
+# **Pokedex CLI (Battle & Evolution Edition)**
 
-A small, interactive command-line Pokedex written in Go. Use the Pokedex CLI to
-explore locations from the PokeAPI, attempt to catch Pokémon, and persist your
-caught Pokémon locally in `pokedex.json`.
+A battle-focused, interactive command-line Pokedex written in Go. While it retains the ability to explore the PokeAPI world and catch Pokémon, this edition focuses on progression: Pokémon grow stronger through battles, earn points, and evolve strategically through explicit commands.
 
-**Repository**: [pokedexcli](README.md)
+**Repository:** [https://github.com/Govind-619/pokedexcli](https://github.com/Govind-619/pokedexcli)
 
-## **Quick summary**
-- Interactive REPL-style CLI
-- Uses the public PokeAPI to fetch locations, encounters, and Pokémon details
-- In-memory caching of API responses to reduce network requests
-- Local persistence of caught Pokémon in `pokedex.json`
+## **Features**
+
+* **Interactive REPL:** A responsive command-line interface.  
+* **PokeAPI Integration:** Fetches locations, encounters, and Pokémon details dynamically.  
+* **Smart Caching:** In-memory caching (internal/pokecache) to prevent API rate limiting and speed up responses.  
+* **Persistence:** Caught Pokémon and their stats are saved locally in pokedex.json.  
+* **Battle System:**  
+  * Earn 20 Battle Points (BP) per battle.  
+  * Support for battling with multiple Pokémon in a single command.  
+* **Evolution Mechanics:**  
+  * **No Auto-Evolution:** Progression is manual and strategic.  
+  * **Threshold:** Pokémon require 100 BP to become eligible for evolution.  
+  * **Branching Support:** Fully supports complex evolutions (e.g., Eevee into Vaporeon/Jolteon/etc).  
+  * **Safety:** Prevents evolving beyond the final stage or choosing invalid paths.
 
 ## **Requirements**
-- Go toolchain: `go 1.25.1` (see `go.mod`)
 
-Getting started
-- Clone the repository and build or run it using the Go toolchain.
+* **Go:** Version 1.25.1 or higher (see go.mod).
 
-Install and run
+## **Installation & Run**
 
-```bash
-git clone https://github.com/Govind-619/pokedexcli.git
-cd pokedexcli
-go build -o pokedexcli
-./pokedexcli
-```
+1. **Clone the repository:**  
+   git clone \[https://github.com/Govind-619/pokedexcli.git\](https://github.com/Govind-619/pokedexcli.git)  
+   cd pokedexcli
 
-Or run directly with `go run`:
+2. **Build and run:**  
+   go build \-o pokedexcli  
+   ./pokedexcli
 
-```bash
-go run .
-```
+3. **Or run directly:**  
+   go run .
 
-Usage
-- When the CLI starts you'll see the prompt `Pokedex >`. Enter commands to
-  interact with the application. Commands are case-insensitive.
+## **Usage Guide**
 
-Commands
-- `help` — show available commands and short descriptions
-- `map` — fetch and list the next 20 location areas from the PokeAPI
-- `mapb` — fetch the previous page of location areas
-- `explore <location-area>` — list Pokémon found in the specified location area
-- `catch <pokemon>` — attempt to catch the named Pokémon (calls PokeAPI)
-- `inspect <pokemon>` — show details about a Pokémon you have caught
-- `pokedex` — list all Pokémon you have caught (persisted in `pokedex.json`)
-- `exit` — save and exit the CLI
+When the CLI starts, you will see the Pokedex \> prompt.
 
-Notes
-- The app stores caught Pokémon in `pokedex.json` in the repository directory.
-- An in-memory cache (`internal/pokecache`) reduces repeated network calls.
+### **1\. Exploration & Catching**
 
-Examples
-- List a page of location areas:
+Before you can battle, you need to catch Pokémon.
 
-```
-Pokedex > map
-viridian-forest
-mt-moon
-... (other areas)
-```
+* Use map to find locations.  
+* Use explore \<area\> to see who lives there.  
+* Use catch \<pokemon\> to try and catch them.
 
-- Explore an area and see encountered Pokémon:
+### **2\. Battling & Progression**
 
-```
-Pokedex > explore viridian-forest
-Exploring viridian-forest...
-Found Pokemon:
- - pikachu
- - caterpie
-```
+Once you have a team, the game loop changes to progression.
 
-- Attempt to catch a Pokémon (successful catches are saved):
+* **Battle:** battle \<pokemon1\> \<pokemon2\> ...  
+  * *Example:* battle pikachu charmander  
+  * Result: Each participant gains **20 Battle Points**.  
+* **Check Stats:** power \<pokemon\>  
+  * Checks if the Pokémon has enough points (100 BP) to evolve.  
+  * Lists valid evolution paths.
 
-```
-Pokedex > catch pikachu
-Throwing a Pokeball at pikachu...
-pikachu was caught!
-```
+### **3\. Evolution**
 
-Running tests
+* **Evolve:** evolve \<current\_name\> \<target\_name\>  
+  * *Example:* evolve eevee jolteon  
+  * Requires 100 BP.
 
-```bash
+## **Command Reference**
+
+| Command | Arguments | Description |
+| :---- | :---- | :---- |
+| **Core** |  |  |
+| help |  | Show available commands and descriptions. |
+| exit |  | Save data to pokedex.json and close the CLI. |
+| **Exploration** |  |  |
+| map |  | List the next 20 location areas. |
+| mapb |  | List the previous 20 location areas. |
+| explore | \<area\> | List Pokémon found in a specific area. |
+| catch | \<pokemon\> | Attempt to catch a Pokémon (RNG based). |
+| **Battle & Evo** |  |  |
+| battle | \<pokemon...\> | Battle one or more Pokémon to gain 20 BP each. |
+| power | \<pokemon\> | Check Battle Points and eligible evolutions. |
+| evolve | \<pokemon\> \<target\> | Evolve a Pokémon (requires 100 BP). |
+| **Data** |  |  |
+| inspect | \<pokemon\> | View details (stats, types, height, weight). |
+| pokedex |  | List all caught Pokémon in your inventory. |
+
+## **Examples**
+
+**1\. Exploring and Catching:**
+
+Pokedex \> explore viridian-forest  
+Found Pokemon:  
+ \- pikachu  
+ \- caterpie
+
+Pokedex \> catch pikachu  
+Throwing a Pokeball at pikachu...  
+pikachu was caught\!
+
+**2\. Battling to gain points:**
+
+Pokedex \> battle pikachu  
+pikachu gained 20 battle points\!
+
+**3\. Checking Evolution Eligibility (Branching):**
+
+Pokedex \> power eevee  
+Eligible evolutions:  
+\- vaporeon  
+\- jolteon  
+\- flareon  
+\- umbreon  
+...
+
+**4\. Evolving:**
+
+Pokedex \> evolve eevee vaporeon  
+eevee evolved into vaporeon\!
+
+## **Project Structure**
+
+.  
+├── main.go                \# Application entrypoint  
+├── repl.go                \# REPL logic and input cleaning  
+├── pokedex.go             \# Core Pokedex struct definitions  
+├── structure.go           \# Data structures for API responses  
+├── map.go                 \# Map command logic  
+├── explore.go             \# Explore command logic  
+├── catch.go               \# Catch mechanics and RNG  
+├── evolve.go              \# Evolution logic and validation  
+├── internal/  
+│   └── pokecache/         \# Custom in-memory caching package  
+├── pokedex.json           \# Persistent storage (created on runtime)  
+└── go.mod                 \# Go module definitions
+
+## **Implementation Notes**
+
+* **Cache:** The application uses internal/pokecache with a default reap interval of 5 seconds to minimize network traffic.  
+* **Persistence:** Data is saved to pokedex.json in the root directory. This file is loaded on startup and saved on exit.  
+* **Evolution Logic:** The evolution system resolves chains dynamically from the PokeAPI. It validates that the user possesses the base Pokémon, has enough points, and that the requested target is a valid next step in the chain.
+
+## **Running Tests**
+
+To run the test suite for the project:
+
 go test ./...
-```
 
-Code layout
-- `main.go` — application entrypoint and CLI command implementations
-- `repl.go` — simple input cleaning helper
-- `internal/pokecache` — small in-memory cache used for API responses
-- `pokedex.json` — local store for caught Pokémon (created/updated at runtime)
+## **Future Enhancements**
 
-Contributing
-- Contributions and bug reports are welcome. Open an issue or submit a pull
-  request with clear steps to reproduce the issue or a description of the
-  proposed change.
+* Battle difficulty scaling (opponent AI).  
+* Type effectiveness calculations (Fire \> Grass).  
+* Item-based evolutions (stones).  
+* PvP simulations.
 
-License
-- This repository does not include a license file. Add a `LICENSE` if you
-  intend to make this project open-source under a specific license.
+## **Author**
+
+Govind S Kumar  
+Backend-focused Go developer building structured systems.
+
+## **License**
+
+This repository does not currently include a license file.
